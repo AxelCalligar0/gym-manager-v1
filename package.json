@@ -1,0 +1,27 @@
+{
+  "name": "gym-manager",
+  "version": "1.0.0",
+  "description": "Webapp para gestión de gimnasio, socios, cuotas mensuales y medios de pago",
+  "scripts": {
+    "postinstall": "npm --prefix backend install && npm --prefix frontend install",
+    "build": "npm --prefix frontend run build",
+    "start": "npm run build && node backend/server.js",
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,green\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "node --watch backend/server.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test": "node backend/full-audit.js"
+  },
+  "keywords": [
+    "gym",
+    "gestor-cuotas",
+    "fitness",
+    "react",
+    "express",
+    "sqlite"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
