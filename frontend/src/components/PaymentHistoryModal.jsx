@@ -54,32 +54,33 @@ export default function PaymentHistoryModal({
   if (!isOpen || !member) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-2xl bg-zinc-900 border border-zinc-700 rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-zinc-950/80 backdrop-blur-sm animate-fade-in">
+      <div className="relative w-full max-w-2xl bg-zinc-900 border border-zinc-700 rounded-none shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/60">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-indigo-500/20 text-indigo-400">
-              <History className="w-5 h-5" />
+        <div className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-zinc-800 bg-zinc-900/60 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 shrink-0 rounded-none flex items-center justify-center bg-zinc-800 border border-zinc-700 text-zinc-200">
+              <History className="w-4 h-4" />
             </div>
-            <div>
-              <h3 className="font-bold text-white text-base">Historial de Cuotas y Pagos</h3>
-              <p className="text-xs text-zinc-400">Socio: <strong className="text-zinc-200">{member.name}</strong></p>
+            <div className="min-w-0">
+              <h3 className="font-bold text-white text-sm sm:text-base truncate">Historial de Cuotas y Pagos</h3>
+              <p className="text-xs text-zinc-400 truncate">Socio: <strong className="text-zinc-200">{member.name}</strong></p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center text-zinc-400 hover:text-white rounded-none border border-transparent hover:border-zinc-700 hover:bg-zinc-800 transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto space-y-4">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
           {error && (
-            <div className="p-3 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-lg">
+            <div className="p-3 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-none">
               {error}
             </div>
           )}
@@ -94,7 +95,7 @@ export default function PaymentHistoryModal({
               <p className="text-sm">No hay pagos registrados para este socio.</p>
             </div>
           ) : (
-            <div className="divide-y divide-zinc-800/80 border border-zinc-800 rounded-xl overflow-hidden bg-zinc-950/50">
+            <div className="divide-y divide-zinc-800/80 border border-zinc-800 rounded-none overflow-hidden bg-zinc-950/50">
               {history.map((item) => (
                 <div key={item.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-zinc-800/30 transition-colors">
                   
@@ -132,7 +133,7 @@ export default function PaymentHistoryModal({
                       <button
                         onClick={() => onSelectReceipt(item, member)}
                         title="Ver / Imprimir Comprobante de Pago"
-                        className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-zinc-200 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
+                        className="min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-200 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-none transition-colors"
                       >
                         <Receipt className="w-3.5 h-3.5 text-cyan-400" />
                         <span>Recibo</span>
@@ -141,9 +142,10 @@ export default function PaymentHistoryModal({
                       <button
                         onClick={() => handleDeletePayment(item.id)}
                         title="Anular pago"
-                        className="p-1.5 text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors"
+                        aria-label="Anular pago"
+                        className="min-w-[38px] min-h-[38px] flex items-center justify-center text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-none border border-transparent hover:border-rose-500/30 transition-colors"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
 
@@ -156,10 +158,10 @@ export default function PaymentHistoryModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-zinc-800 bg-zinc-900/60 flex justify-end">
+        <div className="px-4 sm:px-6 py-3 border-t border-zinc-800 bg-zinc-900/60 flex justify-end shrink-0">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-zinc-300 bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors"
+            className="w-full sm:w-auto min-h-[42px] px-4 py-2 text-xs font-medium text-zinc-300 bg-zinc-800 hover:bg-zinc-700 rounded-none border border-zinc-700 transition-colors"
           >
             Cerrar
           </button>

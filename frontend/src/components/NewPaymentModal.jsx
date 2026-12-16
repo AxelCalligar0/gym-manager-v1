@@ -132,34 +132,35 @@ export default function NewPaymentModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-zinc-900 border border-zinc-700 rounded-2xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-zinc-950/80 backdrop-blur-sm animate-fade-in">
+      <div className="relative w-full max-w-lg bg-zinc-900 border border-zinc-700 rounded-none shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/60">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400">
-              <CreditCard className="w-5 h-5" />
+        <div className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-zinc-800 bg-zinc-900/60 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 shrink-0 rounded-none flex items-center justify-center bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <CreditCard className="w-4 h-4" />
             </div>
-            <div>
-              <h3 className="font-bold text-white text-base">
+            <div className="min-w-0">
+              <h3 className="font-bold text-white text-sm sm:text-base truncate">
                 {preselectedMember ? `Renovar Cuota: ${preselectedMember.name}` : 'Registrar Nuevo Pago de Cuota'}
               </h3>
-              <p className="text-xs text-zinc-400">Duración mensual estándar (1 mes)</p>
+              <p className="text-xs text-zinc-400 truncate">Duración mensual estándar (1 mes)</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center text-zinc-400 hover:text-white rounded-none border border-transparent hover:border-zinc-700 hover:bg-zinc-800 transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 overflow-y-auto space-y-4">
           {error && (
-            <div className="p-3 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-lg">
+            <div className="p-3 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-none">
               {error}
             </div>
           )}
@@ -173,7 +174,7 @@ export default function NewPaymentModal({
             <select
               value={memberId}
               onChange={(e) => setMemberId(e.target.value)}
-              className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400"
               required
             >
               <option value="" disabled>Selecciona un socio</option>
@@ -195,7 +196,7 @@ export default function NewPaymentModal({
               <select
                 value={activityId}
                 onChange={handleActivityChange}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400"
                 required
               >
                 <option value="" disabled>Seleccionar actividad</option>
@@ -218,7 +219,7 @@ export default function NewPaymentModal({
                 step="100"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 font-bold text-emerald-400 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-sm text-zinc-100 font-bold text-emerald-400 focus:outline-none focus:border-zinc-400"
                 required
               />
             </div>
@@ -241,10 +242,10 @@ export default function NewPaymentModal({
                   type="button"
                   key={method}
                   onClick={() => setPaymentMethod(method)}
-                  className={`px-2.5 py-2 text-xs font-medium rounded-lg border transition-all text-center ${
+                  className={`min-h-[40px] px-2.5 py-2 text-xs font-medium rounded-none border transition-all text-center ${
                     paymentMethod === method
                       ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500'
-                      : 'bg-zinc-950/60 text-zinc-400 border-zinc-800 hover:border-zinc-700 hover:text-zinc-200'
+                      : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:border-zinc-700 hover:text-zinc-200'
                   }`}
                 >
                   {method}
@@ -264,7 +265,7 @@ export default function NewPaymentModal({
                 type="date"
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-zinc-400"
                 required
               />
             </div>
@@ -278,7 +279,7 @@ export default function NewPaymentModal({
                 type="date"
                 value={startDate}
                 onChange={handleStartDateChange}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-zinc-400"
                 required
               />
             </div>
@@ -292,7 +293,7 @@ export default function NewPaymentModal({
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full bg-zinc-950 border border-emerald-500/50 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-semibold focus:outline-none focus:border-emerald-500"
+                className="w-full bg-zinc-950 border border-emerald-500/50 rounded-none px-2.5 py-1.5 text-xs text-emerald-300 font-semibold focus:outline-none focus:border-emerald-500"
                 required
               />
             </div>
@@ -309,23 +310,23 @@ export default function NewPaymentModal({
               placeholder="Ej: Comprobante Mercado Pago #19482, promo amigo, etc."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-400"
             />
           </div>
 
           {/* Footer Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-zinc-800">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors"
+              className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 text-xs font-medium text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded-none border border-zinc-700 transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-5 py-2 text-xs font-semibold text-zinc-950 bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 rounded-lg shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50"
+              className="flex-1 sm:flex-initial min-h-[44px] px-5 py-2 text-xs font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 rounded-none border border-emerald-400 transition-all disabled:opacity-50"
             >
               {loading ? 'Registrando...' : 'Confirmar y Cobrar'}
             </button>

@@ -204,7 +204,7 @@ export default function App() {
   }, [members, statusFilter, searchQuery, activityFilter, methodFilter]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="min-h-dvh bg-slate-950 text-slate-100 flex flex-col font-sans">
       {/* Top Navigation */}
       <Navbar
         onOpenNewMember={() => setIsNewMemberOpen(true)}
@@ -216,7 +216,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         
         {/* Metric Cards & Filter Shortcuts */}
         <StatCards
@@ -247,7 +247,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-900 bg-zinc-950/80 py-4 text-center text-xs text-zinc-500">
+      <footer className="border-t border-zinc-900 bg-zinc-950/80 px-4 py-4 safe-bottom text-center text-[11px] sm:text-xs text-zinc-500">
         Musashi &bull; Gestión Inteligente de Cuotas de Gimnasio &bull; Períodos Mensuales &bull; Base de Datos SQLite Integrada
       </footer>
 

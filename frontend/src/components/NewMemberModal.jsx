@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, UserPlus, Phone, CreditCard } from 'lucide-react';
+import { X, UserPlus, CreditCard } from 'lucide-react';
 import { getTodayInput, addOneMonth } from '../utils/formatters';
 
 export default function NewMemberModal({ isOpen, onClose, activities, onMemberCreated }) {
@@ -89,94 +89,94 @@ export default function NewMemberModal({ isOpen, onClose, activities, onMemberCr
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-zinc-900 border border-zinc-700 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-zinc-950/80 backdrop-blur-sm animate-fade-in">
+      <div className="relative w-full max-w-lg bg-zinc-900 border border-zinc-700 rounded-none shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/60">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-gray-500/20 text-green-400">
-              <UserPlus className="w-5 h-5" />
+        <div className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-zinc-800 bg-zinc-900/60 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 shrink-0 rounded-none flex items-center justify-center bg-zinc-800 border border-zinc-700 text-zinc-200">
+              <UserPlus className="w-4 h-4" />
             </div>
-            <div>
-              <h3 className="font-bold text-white text-base">Registrar Nuevo Socio</h3>
-              <p className="text-xs text-zinc-400">Datos personales y alta de cuota mensual</p>
+            <div className="min-w-0">
+              <h3 className="font-bold text-white text-base truncate">Nuevo Socio</h3>
+              <p className="text-xs text-zinc-400 truncate">Registrar socio en el sistema</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+            aria-label="Cerrar"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center text-zinc-400 hover:text-white rounded-none border border-transparent hover:border-zinc-700 hover:bg-zinc-800 transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto">
+        {/* Form Body */}
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 overflow-y-auto space-y-4">
           {error && (
-            <div className="p-3 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-lg">
+            <div className="p-3 text-xs bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-none">
               {error}
             </div>
           )}
 
-          {/* Member Name */}
-          <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-              Nombre y Apellido *
-            </label>
-            <input
-              type="text"
-              placeholder="Ej: Juan Pérez"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
-              required
-            />
-          </div>
-
-          {/* DNI & Phone */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Member Details */}
+          <div className="space-y-3">
             <div>
               <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                DNI / Identificación
+                Nombre Completo *
               </label>
               <input
                 type="text"
-                placeholder="Ej: 38123456"
-                value={dni}
-                onChange={(e) => setDni(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
+                placeholder="Ej: Juan Pérez"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
+                required
               />
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1.5 flex items-center gap-1">
-                <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                Teléfono (WhatsApp)
-              </label>
-              <input
-                type="text"
-                placeholder="Ej: +54 9 11 1234-5678"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
-              />
-            </div>
-          </div>
 
-          {/* Email & Notes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                  DNI / Documento
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ej: 38123456"
+                  value={dni}
+                  onChange={(e) => setDni(e.target.value)}
+                  className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                  Teléfono (WhatsApp)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ej: +54 9 11 2345-6789"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                Correo Electrónico
+                Email
               </label>
               <input
                 type="email"
-                placeholder="socio@email.com"
+                placeholder="juan@ejemplo.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
               />
             </div>
+
             <div>
               <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                 Observaciones / Apto Médico
@@ -186,7 +186,7 @@ export default function NewMemberModal({ isOpen, onClose, activities, onMemberCr
                 placeholder="Ej: Apto físico entregado, etc."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-none px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function NewMemberModal({ isOpen, onClose, activities, onMemberCr
                 type="checkbox"
                 checked={includePayment}
                 onChange={(e) => setIncludePayment(e.target.checked)}
-                className="w-4 h-4 rounded text-emerald-500 focus:ring-emerald-500 bg-zinc-950 border-zinc-700"
+                className="w-4 h-4 rounded-none text-emerald-500 focus:ring-0 bg-zinc-950 border-zinc-700"
               />
               <span className="text-sm font-semibold text-emerald-400 flex items-center gap-1.5">
                 <CreditCard className="w-4 h-4" />
@@ -208,7 +208,7 @@ export default function NewMemberModal({ isOpen, onClose, activities, onMemberCr
           </div>
 
           {includePayment && (
-            <div className="p-3.5 bg-zinc-950/70 border border-emerald-500/30 rounded-xl space-y-3">
+            <div className="p-3.5 bg-zinc-950/70 border border-emerald-500/30 rounded-none space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-zinc-400 mb-1">
@@ -217,7 +217,7 @@ export default function NewMemberModal({ isOpen, onClose, activities, onMemberCr
                   <select
                     value={activityId}
                     onChange={handleActivityChange}
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-none px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
                   >
                     {activities.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -234,7 +234,7 @@ export default function NewMemberModal({ isOpen, onClose, activities, onMemberCr
                     type="number"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-emerald-400 font-bold focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-zinc-900 border border-zinc-700 rounded-none px-2.5 py-1.5 text-xs text-emerald-400 font-bold focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -250,10 +250,10 @@ export default function NewMemberModal({ isOpen, onClose, activities, onMemberCr
                         type="button"
                         key={m}
                         onClick={() => setPaymentMethod(m)}
-                        className={`px-2 py-1 text-[11px] rounded border transition-colors ${
+                        className={`min-h-[40px] px-2 py-1.5 text-xs sm:text-[11px] rounded-none border transition-colors ${
                           paymentMethod === m
                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500'
-                            : 'bg-zinc-900 text-zinc-400 border-zinc-800'
+                            : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-700'
                         }`}
                       >
                         {m}
@@ -266,18 +266,18 @@ export default function NewMemberModal({ isOpen, onClose, activities, onMemberCr
           )}
 
           {/* Footer Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
+          <div className="flex items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-zinc-800">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors"
+              className="flex-1 sm:flex-initial min-h-[44px] px-4 py-2 text-xs font-medium text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded-none border border-zinc-700 transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-5 py-2 text-xs font-semibold text-zinc-950 bg-gradient-to-r from-emerald-400 to-green-300 hover:from-blue-300 hover:to-indigo-200 rounded-lg shadow-lg shadow-blue-500/20 transition-all disabled:opacity-50"
+              className="flex-1 sm:flex-initial min-h-[44px] px-5 py-2 text-xs font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 rounded-none border border-emerald-400 transition-all disabled:opacity-50"
             >
               {loading ? 'Guardando...' : 'Crear Socio'}
             </button>

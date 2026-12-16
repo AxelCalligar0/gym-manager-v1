@@ -1,0 +1,9 @@
+# Ejecutable y scripts de lanzamiento local
+*.exe
+MusashiGym.exe
+iniciar-app.sh
+scripts/
+
+# Logs y archivos temporales
+*.log
+Gym-Manager/

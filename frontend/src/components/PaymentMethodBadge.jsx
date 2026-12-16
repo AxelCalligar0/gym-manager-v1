@@ -2,10 +2,10 @@ import React from 'react';
 import { Banknote, Landmark, CreditCard, Smartphone, HelpCircle } from 'lucide-react';
 
 export default function PaymentMethodBadge({ method }) {
-  if (!method) return <span className="text-slate-500 text-xs">-</span>;
+  if (!method) return <span className="text-zinc-500 text-xs">-</span>;
 
   let icon = <HelpCircle className="w-3.5 h-3.5" />;
-  let colorStyle = 'bg-slate-800 text-slate-300 border-slate-700';
+  let colorStyle = 'bg-zinc-800 text-zinc-300 border-zinc-700';
 
   if (method.includes('Efectivo')) {
     icon = <Banknote className="w-3.5 h-3.5 text-emerald-400" />;
@@ -22,7 +22,7 @@ export default function PaymentMethodBadge({ method }) {
   }
 
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border ${colorStyle}`}>
+    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none text-xs font-medium border ${colorStyle}`}>
       {icon}
       <span>{method}</span>
     </span>

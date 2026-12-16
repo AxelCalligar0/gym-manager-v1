@@ -1,1 +1,41 @@
-/* App-specific custom utilities if needed */
+/* Musashi Gym Theme - Square & Minimalist Aesthetic with Noto Sans JP */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+
+*, *::before, *::after, html, body, button, input, select, textarea {
+  border-radius: 0 !important;
+  font-family: 'Noto Sans JP', sans-serif !important;
+}
+
+:root {
+  --font-family-base: 'Noto Sans JP', sans-serif;
+  --primary-black: #09090b;
+  --primary-red: #D32F2F;
+  --accent-red: #F44336;
+  --text-light: #F5F5F5;
+}
+
+body {
+  font-family: var(--font-family-base) !important;
+}
+
+/* Red accent utilities */
+.text-jp-red { color: var(--primary-red); }
+.bg-jp-red { background-color: var(--primary-red); }
+.hover\:bg-jp-red:hover { background-color: var(--accent-red); }
+
+/* Minimalist Button styles */
+.jp-button {
+  font-family: var(--font-family-base) !important;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 0 !important;
+  background-color: var(--primary-red);
+  color: var(--text-light);
+  transition: background-color 150ms ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.jp-button:hover {
+  background-color: var(--accent-red);
+}
